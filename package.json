@@ -1,0 +1,52 @@
+{
+  "name": "dawn",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    "./ui": "./src/shared/ui/index.ts",
+    "./tokens.css": "./src/shared/styles/tokens.css"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"yarn server\" \"vite\"",
+    "server": "tsx server/index.ts",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "@vue/devtools-api": "8.2.1",
+    "hono": "4.13.23",
+    "pinia": "4.1.0",
+    "resend": "6.40.1",
+    "vue": "3.5.46",
+    "vue-i18n": "11.4.24",
+    "vue-router": "5.5.3"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/vue3-vite": "10.6.9",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "22.20.7",
+    "@vitejs/plugin-vue": "6.0.11",
+    "@vue/compiler-dom": "3.5.46",
+    "@vue/test-utils": "2.6.0",
+    "concurrently": "10.0.7",
+    "happy-dom": "21.0.4",
+    "storybook": "10.6.9",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.3.14"
+  }
+}

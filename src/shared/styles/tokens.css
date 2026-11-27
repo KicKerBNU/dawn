@@ -1,0 +1,23 @@
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-paper: #f3eee4;
+  --color-paper-raised: #fffaf3;
+  --color-ink: #1c1915;
+  --color-ink-soft: #5e564c;
+  --color-line: #e3d7c6;
+  --color-dawn: #e07a3d;
+  --color-dawn-deep: #9a4316;
+  --color-horizon: #f6d7bc;
+  --color-moss: #215c43;
+  --color-moss-soft: #e3f0e7;
+  --color-clay: #8d342d;
+  --color-clay-soft: #f8e6e2;
+  --color-gold: #8a6424;
+  --color-gold-soft: #f8efd4;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 16px 40px rgb(28 25 21 / 6%);
+}
