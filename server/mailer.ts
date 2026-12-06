@@ -20,6 +20,7 @@ export function createResendMailer(): Mailer {
   return {
     isConfigured: () => Boolean(process.env.RESEND_API_KEY),
     async send(data, test) {
+      await new Promise(resolve => setTimeout(resolve, 300));
       const apiKey = process.env.RESEND_API_KEY
       if (!apiKey) throw new MailError('mailNotConfigured')
       const settings = data.notifications
