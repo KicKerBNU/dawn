@@ -62,13 +62,13 @@ export function buildReminderEmail(input: {
   const plain = [text.heading, yesterdayLine, text.action, appUrl].join('\n\n')
   const html = `<!doctype html>
 <html lang="${input.locale}">
-  <body style="margin:0;background:#f3eee4;color:#1c1915;font-family:Georgia,sans-serif;">
+  <body style="margin:0;background:#f6f6f9;color:#212134;font-family:Mulish,sans-serif;">
     <div style="max-width:32rem;margin:0 auto;padding:32px 20px;">
-      <p style="margin:0;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#9a4316;">Dawn</p>
+      <p style="margin:0;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#2533ba;">Dawn</p>
       <h1 style="font-size:32px;line-height:1.2;margin:12px 0;">${escapeHtml(text.heading)}</h1>
       <p style="font-size:16px;line-height:1.5;">${escapeHtml(yesterdayLine)}</p>
       <p style="font-size:16px;line-height:1.5;">${escapeHtml(text.action)}</p>
-      <a href="${escapeHtml(appUrl)}" style="display:inline-block;margin-top:8px;background:#e07a3d;color:#1c1915;text-decoration:none;padding:12px 18px;border-radius:999px;">${escapeHtml(text.link)}</a>
+      <a href="${escapeHtml(appUrl)}" style="display:inline-block;margin-top:8px;background:#2533ba;color:#ffffff;text-decoration:none;padding:12px 18px;border-radius:12px;">${escapeHtml(text.link)}</a>
     </div>
   </body>
 </html>`

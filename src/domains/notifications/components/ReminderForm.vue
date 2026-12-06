@@ -4,9 +4,10 @@ import { useI18n } from 'vue-i18n'
 import type { AppLocale } from '@/shared/i18n'
 import { useValidationMessage } from '@/shared/i18n/validation-message'
 import Button from '@/shared/ui/Button.vue'
-import Checkbox from '@/shared/ui/Checkbox.vue'
 import Select from '@/shared/ui/Select.vue'
-import TextField from '@/shared/ui/TextField.vue'
+import TextInput from '@/shared/ui/TextInput.vue'
+import TimePicker from '@/shared/ui/TimePicker.vue'
+import Toggle from '@/shared/ui/Toggle.vue'
 import { validateNotification } from '../services/schedule'
 import { listTimeZones } from '../services/time-zones'
 import type { NotificationDraft, NotificationSettings } from '../types'
@@ -62,9 +63,9 @@ function onSubmit() {
 </script>
 
 <template>
-  <form class="grid gap-4" novalidate @submit.prevent="onSubmit">
-    <Checkbox v-model="enabled" :label="t('reminders.enabled')" />
-    <TextField
+  <form class="grid gap-200" novalidate @submit.prevent="onSubmit">
+    <Toggle v-model="enabled" :label="t('reminders.enabled')" />
+    <TextInput
       v-model="email"
       name="email"
       type="email"
@@ -72,8 +73,8 @@ function onSubmit() {
       :label="t('reminders.email')"
       :error="message(errors.email)"
     />
-    <div class="grid gap-4 sm:grid-cols-2">
-      <TextField v-model="sendAt" name="sendAt" type="time" step="60" :label="t('reminders.time')" :error="message(errors.sendAt)" />
+    <div class="grid gap-200 tablet:grid-cols-2">
+      <TimePicker v-model="sendAt" :label="t('reminders.time')" :error="message(errors.sendAt)" />
       <Select
         v-model="timezone"
         :label="t('reminders.timezone')"
@@ -83,7 +84,7 @@ function onSubmit() {
       />
     </div>
     <div>
-      <Button type="submit" :disabled="saving">{{ saving ? t('common.saving') : t('reminders.save') }}</Button>
+      <Button type="submit" :loading="saving">{{ saving ? t('common.saving') : t('reminders.save') }}</Button>
     </div>
   </form>
 </template>

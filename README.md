@@ -32,7 +32,7 @@ The daily email is sent by the API process. Leave `yarn dev` running at the chos
 - `yarn dev` — UI and API
 - `yarn test` — Vitest
 - `yarn storybook` — shared components
-- `yarn build` — typecheck and production bundle
+- `yarn build` — token gate, typecheck, and production bundle. The gate prints `PASS token gate` or stops with `FAIL token gate` when a component uses a length that is not on the spacing scale.
 - `NODE_ENV=production yarn server` — API plus the built UI from `dist`
 
 Work logs, payments, and reminder settings are stored in `data/dawn.json` on this machine.

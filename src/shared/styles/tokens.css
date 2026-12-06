@@ -1,23 +1,371 @@
+@import "tailwindcss";
+
 @theme {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-display: "Mulish", sans-serif;
+    --breakpoint-mobile: 30rem;
+    /* 480px */
+    --breakpoint-tablet: 48rem;
+    /* 768px */
+    --breakpoint-desktop: 94.5rem;
+    /* 1512px */
+    --breakpoint-presentation: 120rem;
+    /* 1920px */
 
-  --color-paper: #f3eee4;
-  --color-paper-raised: #fffaf3;
-  --color-ink: #1c1915;
-  --color-ink-soft: #5e564c;
-  --color-line: #e3d7c6;
-  --color-dawn: #e07a3d;
-  --color-dawn-deep: #9a4316;
-  --color-horizon: #f6d7bc;
-  --color-moss: #215c43;
-  --color-moss-soft: #e3f0e7;
-  --color-clay: #8d342d;
-  --color-clay-soft: #f8e6e2;
-  --color-gold: #8a6424;
-  --color-gold-soft: #f8efd4;
+    /* font */
+    --text-8: 0.5rem;
+    /* 8px */
+    --text-12: 0.75rem;
+    /* 12px */
+    --text-14: 0.875rem;
+    /* 14px */
+    --text-16: 1rem;
+    /* 16px */
+    --text-18: 1.125rem;
+    /* 18px */
+    --text-20: 1.25rem;
+    /* 20px */
+    --text-22: 1.375rem;
+    /* 22px */
+    --text-24: 1.5rem;
+    /* 24px */
+    --text-28: 1.75rem;
+    /* 28px */
+    --text-32: 2rem;
+    /* 32px */
+    --text-40: 2.5rem;
+    /* 40px */
+    --text-48: 3rem;
+    /* 48px */
+    --text-56: 3.5rem;
+    /* 56px */
+    --text-64: 4rem;
+    /* 64px */
+    --text-72: 4.5rem;
+    /* 72px */
 
-  --radius-card: 1.25rem;
-  --radius-control: 0.75rem;
-  --shadow-card: 0 16px 40px rgb(28 25 21 / 6%);
+    /* Spacing */
+    --spacing-50: 0.25rem;
+    /* 4px */
+    --spacing-100: 0.5rem;
+    /* 8px */
+    --spacing-150: 0.75rem;
+    /* 12px */
+    --spacing-200: 1rem;
+    /* 16px */
+    --spacing-250: 1.25rem;
+    /* 20px */
+    --spacing-300: 1.5rem;
+    /* 24px */
+    --spacing-400: 2rem;
+    /* 32px */
+    --spacing-500: 2.5rem;
+    /* 40px */
+    --spacing-600: 3rem;
+    /* 48px */
+    --spacing-700: 3.5rem;
+    /* 56px */
+    --spacing-800: 4rem;
+    /* 64px */
+
+    /* Spacing */
+    --radius-50: 0.25rem;
+    /* 4px */
+    --radius-100: 0.5rem;
+    /* 8px */
+    --radius-150: 0.75rem;
+    /* 12px */
+    --radius-200: 1rem;
+    /* 16px */
+    --radius-250: 1.25rem;
+    /* 20px */
+    --radius-300: 1.5rem;
+    /* 24px */
+    --radius-400: 2rem;
+    /* 32px */
+    --radius-500: 2.5rem;
+    /* 40px */
+    --radius-600: 3rem;
+    /* 48px */
+    --radius-700: 3.5rem;
+    /* 56px */
+    --radius-800: 4rem;
+    /* 64px */
+
+    /* Effects & Overlays */
+    /* Elevation */
+    --elevation-1-default: 0px 8px 10px 0px #32383E0A;
+    --elevation-1-hover: 0px 30px 50px 0px #32383E29;
+    --elevation-2-default: 0px 15px 20px 0px #32383E0A;
+    --elevation-2-hover: 0px 30px 70px 0px #32383E29;
+
+    /* Grey */
+    --color-grey-0: #f8fafc;
+    --color-grey-25: #f6f6f9;
+    --color-grey-50: #eaeaef;
+    --color-grey-100: #a5a5ba;
+    --color-grey-200: #666687;
+    --color-grey-300: #4a4a6a;
+    --color-grey-400: #32324d;
+    --color-grey-500: #212134;
+
+    /* Success */
+    --color-success-25: #ebf7f7;
+    --color-success-50: #b3d7d5;
+    --color-success-100: #80bdba;
+    --color-success-200: #4da29e;
+    --color-success-300: #007a74;
+    --color-success-400: #00625d;
+    --color-success-500: #004946;
+
+    /* Warning */
+    --color-warning-25: #fff7ed;
+    --color-warning-50: #ffedd5;
+    --color-warning-100: #fed7aa;
+    --color-warning-200: #fdba74;
+    --color-warning-300: #fb923c;
+    --color-warning-400: #f97316;
+    --color-warning-500: #b9460a;
+
+    /* Error */
+    --color-error-25: #fcf2f8;
+    --color-error-50: #f7d0d5;
+    --color-error-100: #ec8b96;
+    --color-error-200: #e45c6b;
+    --color-error-300: #d8162c;
+    --color-error-400: #ad1223;
+    --color-error-500: #820d1a;
+
+    /* AI */
+    --color-ai-25: #f3edfd;
+    --color-ai-50: #dccaf9;
+    --color-ai-100: #c5a6f6;
+    --color-ai-200: #a171f0;
+    --color-ai-300: #7c45d5;
+    --color-ai-400: #6338ab;
+    --color-ai-500: #532e8e;
+
+    /* Info */
+    --color-info-25: #eaeffc;
+    --color-info-50: #c1cef5;
+    --color-info-100: #98aeef;
+    --color-info-200: #6e8de8;
+    --color-info-300: #305cde;
+    --color-info-400: #264ab2;
+    --color-info-500: #1d3785;
+
+    /* Neutral */
+    --color-neutral-0: #ffffff;
+    --color-neutral-100: #131322;
+
+    /* Company */
+    --color-company-25: #e9ebf8;
+    --color-company-50: #d3d6f1;
+    --color-company-100: #bec2ea;
+    --color-company-200: #a8ade3;
+    --color-company-300: #2533ba;
+    --color-company-400: #212ea7;
+    --color-company-500: #1e2995;
+}
+
+:root {
+    --font-line-height-18: 1.125rem;
+    /* 18px */
+    --font-line-height-20: 1.25rem;
+    /* 20px */
+    --font-line-height-24: 1.5rem;
+    /* 24px */
+    --font-line-height-28: 1.75rem;
+    /* 28px */
+    --font-line-height-32: 2rem;
+    /* 32px */
+    --font-line-height-36: 2.25rem;
+    /* 36px */
+    --font-line-height-40: 2.5rem;
+    /* 40px */
+    --font-line-height-48: 3rem;
+    /* 48px */
+    --font-line-height-56: 3.5rem;
+    /* 56px */
+    --font-line-height-64: 4rem;
+    /* 64px */
+    --font-line-height-72: 4.5rem;
+    /* 72px */
+    --font-line-height-80: 5rem;
+    /* 80px */
+
+    --blur-light: linear-gradient(91.99deg, rgba(255, 255, 255, 0.096) 0%, rgba(255, 255, 255, 0.24) 99.27%);
+    --blur-light-border: linear-gradient(92.01deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.8) 100%);
+    --blur-dark-bg: #2623383D;
+    --blur-dark: blur(24px);
+}
+
+@layer base {
+    body {
+        font-family: var(--font-display);
+    }
+}
+
+/* Font Weights */
+.font-regular {
+    font-weight: 400;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+/* Desktop font */
+/* Desktop font */
+h1,
+.header-1 {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    /* 36px */
+    line-height: 2.75rem;
+    /* 44px */
+}
+
+h2,
+.header-2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    /* 32px */
+    line-height: 2.5rem;
+    /* 40px */
+}
+
+h3,
+.header-3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    /* 24px */
+    line-height: 2rem;
+    /* 32px */
+}
+
+h4,
+.header-4 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    /* 20px */
+    line-height: 1.75rem;
+    /* 28px */
+}
+
+.body-large {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    /* 18px */
+    line-height: 1.75rem;
+    /* 28px */
+}
+
+.body-regular {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    /* 16px */
+    line-height: 1.5rem;
+    /* 24px */
+}
+
+.body-small {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    /* 14px */
+    line-height: 1.25rem;
+    /* 20px */
+}
+
+.body-extra-small {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    /* 12px */
+    line-height: 1.125rem;
+    /* 18px */
+}
+
+/* Mobile font */
+@media (max-width: 48rem) {
+    .header-1 {
+        font-size: 2rem;
+        /* 32px */
+        line-height: 2.5rem;
+        /* 40px */
+    }
+
+    .header-2 {
+        font-size: 1.75rem;
+        /* 28px */
+        line-height: 2.25rem;
+        /* 36px */
+    }
+
+    .header-3 {
+        font-size: 1.25rem;
+        /* 20px */
+        line-height: 1.75rem;
+        /* 28px */
+    }
+
+    .body-large {
+        font-size: 1rem;
+        /* 16px */
+        line-height: 1.5rem;
+        /* 24px */
+    }
+
+    .body-regular {
+        font-size: 0.875rem;
+        /* 14px */
+        line-height: 1.25rem;
+        /* 20px */
+    }
+
+    .body-small {
+        font-size: 0.75rem;
+        /* 12px */
+        line-height: 1.125rem;
+        /* 18px */
+    }
+
+    .body-extra-small {
+        font-size: 0.6875rem;
+        /* 11px */
+        line-height: 1rem;
+        /* 16px */
+    }
+}
+
+/* Elevation Classes */
+.elevation-1 {
+    box-shadow: var(--elevation-1-default);
+    transition: box-shadow 0.4s ease-in-out;
+}
+
+.elevation-1:hover {
+    box-shadow: var(--elevation-1-hover);
+}
+
+.elevation-2 {
+    box-shadow: var(--elevation-2-default);
+    transition: box-shadow 0.4s ease-in-out;
+}
+
+.elevation-2:hover {
+    box-shadow: var(--elevation-2-hover);
+}
+
+/* Blur Classes */
+.blur-light {
+    background: var(--blur-light);
+    backdrop-filter: blur(16px);
+}
+
+.blur-dark {
+    background: var(--blur-dark-bg);
+    backdrop-filter: var(--blur-dark);
 }

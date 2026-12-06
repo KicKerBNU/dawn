@@ -4,8 +4,8 @@
   "description": "Daily routine tracker for Project Dawn",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3eee4",
-  "theme_color": "#e07a3d",
+  "background_color": "#f6f6f9",
+  "theme_color": "#2533ba",
   "icons": [
     {
       "src": "/favicon.svg",

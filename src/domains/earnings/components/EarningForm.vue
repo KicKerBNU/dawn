@@ -4,14 +4,15 @@ import { useI18n } from 'vue-i18n'
 import { useValidationMessage } from '@/shared/i18n/validation-message'
 import { currentMonth } from '@/shared/lib/dates'
 import Button from '@/shared/ui/Button.vue'
-import Select from '@/shared/ui/Select.vue'
-import TextField from '@/shared/ui/TextField.vue'
+import DatePicker from '@/shared/ui/DatePicker.vue'
+import RadioButton from '@/shared/ui/RadioButton.vue'
+import TextInput from '@/shared/ui/TextInput.vue'
 import { currencies, type EarningDraft } from '../types'
 import { validateEarning } from '../services/comparison'
 
 defineProps<{ saving: boolean }>()
 const emit = defineEmits<{ submit: [draft: EarningDraft] }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const message = useValidationMessage()
 
 const month = ref(currentMonth())
@@ -21,6 +22,12 @@ const source = ref('')
 const errors = ref<Record<string, string>>({})
 
 const currencyOptions = computed(() => currencies.map((item) => ({ value: item, label: item })))
+const currencyModel = computed({
+  get: () => currency.value,
+  set(value: string) {
+    if (value === 'USD' || value === 'BRL') currency.value = value
+  },
+})
 
 function onSubmit() {
   const amountText = String(amount.value ?? '').trim().replace(',', '.')
@@ -40,10 +47,10 @@ function onSubmit() {
 </script>
 
 <template>
-  <form class="grid gap-4" novalidate @submit.prevent="onSubmit">
-    <div class="grid gap-4 sm:grid-cols-3">
-      <TextField v-model="month" name="month" type="month" :label="t('earnings.month')" :error="message(errors.month)" />
-      <TextField
+  <form class="grid gap-200" novalidate @submit.prevent="onSubmit">
+    <div class="grid gap-200 tablet:grid-cols-2">
+      <DatePicker v-model="month" mode="month" :locale="locale" :label="t('earnings.month')" :error="message(errors.month)" />
+      <TextInput
         v-model="amount"
         name="amount"
         type="number"
@@ -52,11 +59,11 @@ function onSubmit() {
         :label="t('earnings.amount')"
         :error="message(errors.amount)"
       />
-      <Select v-model="currency" :label="t('earnings.currency')" :options="currencyOptions" :error="message(errors.currency)" />
     </div>
-    <TextField v-model="source" name="source" :label="t('earnings.source')" :hint="t('earnings.sourceHint')" :error="message(errors.source)" />
+    <RadioButton v-model="currencyModel" :label="t('earnings.currency')" :options="currencyOptions" :error="message(errors.currency)" />
+    <TextInput v-model="source" name="source" :label="t('earnings.source')" :hint="t('earnings.sourceHint')" :error="message(errors.source)" />
     <div>
-      <Button type="submit" :disabled="saving">{{ saving ? t('common.saving') : t('earnings.add') }}</Button>
+      <Button type="submit" :loading="saving">{{ saving ? t('common.saving') : t('earnings.add') }}</Button>
     </div>
   </form>
 </template>

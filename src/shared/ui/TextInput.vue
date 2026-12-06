@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useAttrs, useId } from 'vue'
+import Field from './Field.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -30,23 +31,20 @@ function onInput(event: Event) {
 </script>
 
 <template>
-  <div class="grid gap-1.5">
-    <label :for="id" class="text-sm font-medium text-ink">{{ label }}</label>
+  <Field :label="label" :input-id="id" :hint="hint" :error="error">
     <input
       v-bind="attrs"
       :id="id"
       :value="model"
       :type="type"
-      @input="onInput"
       :min="min"
       :max="max"
       :step="step"
       :aria-invalid="Boolean(error) || undefined"
       :aria-describedby="hint || error ? `${id}-help` : undefined"
-      class="rounded-control border bg-paper px-3 py-2 text-sm text-ink outline-none transition focus:border-dawn"
-      :class="error ? 'border-clay' : 'border-line'"
+      class="rounded-150 border bg-grey-25 px-150 py-100 text-14 font-display text-grey-500 outline-none transition focus:border-company-300"
+      :class="error ? 'border-error-300' : 'border-grey-50'"
+      @input="onInput"
     />
-    <p v-if="error" :id="`${id}-help`" class="text-sm text-clay">{{ error }}</p>
-    <p v-else-if="hint" :id="`${id}-help`" class="text-sm text-ink-soft">{{ hint }}</p>
-  </div>
+  </Field>
 </template>

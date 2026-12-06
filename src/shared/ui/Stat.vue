@@ -6,8 +6,8 @@ defineProps<{
 </script>
 
 <template>
-  <div class="rounded-card border border-line bg-paper-raised px-4 py-3 shadow-card">
-    <p class="text-sm text-ink-soft">{{ label }}</p>
-    <p class="mt-1 font-display text-2xl wrap-break-word text-ink">{{ value }}</p>
+  <div class="elevation-1 rounded-200 border border-grey-50 bg-neutral-0 px-200 py-150">
+    <p class="text-14 text-grey-200">{{ label }}</p>
+    <p class="mt-50 font-display text-24 wrap-break-word text-grey-500">{{ value }}</p>
   </div>
 </template>

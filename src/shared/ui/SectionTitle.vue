@@ -3,5 +3,5 @@ defineProps<{ title: string }>()
 </script>
 
 <template>
-  <h2 class="font-display text-xl text-ink">{{ title }}</h2>
+  <h2 class="header-4 text-grey-500">{{ title }}</h2>
 </template>

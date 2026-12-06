@@ -4,16 +4,16 @@ withDefaults(defineProps<{ tone?: 'dawn' | 'moss' | 'clay' | 'gold' | 'ink' }>()
 })
 
 const styles = {
-  dawn: 'bg-horizon text-dawn-deep',
-  moss: 'bg-moss-soft text-moss',
-  clay: 'bg-clay-soft text-clay',
-  gold: 'bg-gold-soft text-gold',
-  ink: 'bg-line text-ink',
+  dawn: 'bg-company-25 text-company-500',
+  moss: 'bg-success-25 text-success-400',
+  clay: 'bg-error-25 text-error-400',
+  gold: 'bg-warning-25 text-warning-500',
+  ink: 'bg-grey-50 text-grey-500',
 } as const
 </script>
 
 <template>
-  <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium" :class="styles[tone]">
+  <span class="inline-flex items-center rounded-800 px-100 py-50 text-12 font-semibold" :class="styles[tone]">
     <slot />
   </span>
 </template>

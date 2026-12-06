@@ -9,14 +9,19 @@ import type { WorkLogDraft } from '@/domains/work-log/types'
 import { todayISO } from '@/shared/lib/dates'
 import { formatMoney } from '@/shared/lib/money'
 import { formatHours } from '@/shared/lib/number'
+import Alert from '@/shared/ui/Alert.vue'
 import Badge from '@/shared/ui/Badge.vue'
 import Card from '@/shared/ui/Card.vue'
 import PageHeader from '@/shared/ui/PageHeader.vue'
+import ProgressCircle from '@/shared/ui/ProgressCircle.vue'
 import SectionTitle from '@/shared/ui/SectionTitle.vue'
 import Stat from '@/shared/ui/Stat.vue'
+import Steps from '@/shared/ui/Steps.vue'
+import { useToast } from '@/shared/ui/toast'
 import { summarizeMonth } from '../services/summary'
 
 const { t, locale } = useI18n()
+const toast = useToast()
 const workLog = useWorkLogStore()
 const earnings = useEarningsStore()
 const selectedDate = ref(todayISO())
@@ -46,11 +51,23 @@ const rateValue = computed(() => {
   return t('today.emptyRate')
 })
 
+const steps = computed(() => {
+  const logged = Boolean(entry.value)
+  const paid = summary.value.kind !== 'none'
+  const rated = summary.value.hourlyRate != null
+  return [
+    { label: t('today.stepLog'), state: logged ? 'complete' as const : 'current' as const },
+    { label: t('today.stepIncome'), state: paid ? 'complete' as const : logged ? 'current' as const : 'upcoming' as const },
+    { label: t('today.stepRate'), state: rated ? 'complete' as const : paid ? 'current' as const : 'upcoming' as const },
+  ]
+})
+
 async function onSubmit(draft: WorkLogDraft) {
   saving.value = true
   saveError.value = false
   try {
     await workLog.save(draft)
+    toast.push(t('today.saved'), 'success')
   } catch {
     saveError.value = true
   } finally {
@@ -60,15 +77,27 @@ async function onSubmit(draft: WorkLogDraft) {
 </script>
 
 <template>
-  <section class="grid gap-6">
-    <PageHeader :title="t('today.title')" :description="t('today.description')" />
-    <div class="grid gap-3 sm:grid-cols-3">
+  <section class="grid gap-300">
+    <PageHeader
+      :title="t('today.title')"
+      :description="t('today.description')"
+      :breadcrumb-label="t('common.breadcrumb')"
+      :crumbs="[
+        { label: t('app.name'), to: { name: 'today' } },
+        { label: t('today.title') },
+      ]"
+    />
+    <Steps :items="steps" :label="t('today.stepsLabel')" />
+    <div class="flex items-center gap-200">
+      <ProgressCircle :value="summary.hours" :max="160" :label="hoursValue" />
+      <div class="grid flex-1 gap-150 tablet:grid-cols-3">
       <Stat :label="t('today.monthHours')" :value="hoursValue" />
       <Stat :label="t('today.monthEarnings')" :value="earningsValue" />
       <Stat :label="t('today.monthRate')" :value="rateValue" />
+      </div>
     </div>
     <Card>
-      <div class="mb-4 flex items-center justify-between gap-3">
+      <div class="mb-200 flex items-center justify-between gap-150">
         <SectionTitle :title="t('today.formTitle')" />
         <Badge v-if="entry" tone="moss">{{ t('today.saved') }}</Badge>
       </div>
@@ -79,7 +108,7 @@ async function onSubmit(draft: WorkLogDraft) {
         @update:date="selectedDate = $event"
         @submit="onSubmit"
       />
-      <p v-if="saveError" class="mt-3 text-sm text-clay">{{ t('app.saveError') }}</p>
+      <Alert v-if="saveError" class="mt-150" tone="error">{{ t('app.saveError') }}</Alert>
     </Card>
   </section>
 </template>

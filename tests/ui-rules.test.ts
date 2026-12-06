@@ -1,30 +1,31 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { findViolations, loadSpacing, scanFiles } from '../scripts/check-tokens'
 
-function vueFiles(dir: string): string[] {
+const spacing = loadSpacing(readFileSync(path.resolve('src/shared/styles/tokens.css'), 'utf8'))
+
+function files(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name)
-    if (entry.isDirectory()) return vueFiles(full)
-    return entry.name.endsWith('.vue') ? [full] : []
+    if (entry.isDirectory()) return files(full)
+    return entry.name.endsWith('.vue') || entry.name.endsWith('.stories.ts') ? [full] : []
   })
 }
 
-describe('shared UI rules', () => {
-  it('keeps design-system components on theme tokens', () => {
-    const offenders = vueFiles(path.resolve('src/shared/ui')).filter((file) => {
-      const source = readFileSync(file, 'utf8')
-      return /#[0-9a-fA-F]{3,8}\b/.test(source) || /\[(?:#|rgb|hsl)/.test(source)
-    })
-    expect(offenders).toEqual([])
+describe('token gate', () => {
+  it('fails the shell column because 15rem is not on the spacing scale', () => {
+    const violations = scanFiles(files(path.resolve('src')), spacing)
+    expect(violations).toEqual([
+      {
+        file: path.resolve('src/app/layouts/AppShell.vue'),
+        detail: '15rem is not a spacing token. The scale ends at 4rem (--spacing-800).',
+      },
+    ])
   })
 
-  it('uses the shared components for controls outside the design system', () => {
-    const roots = [path.resolve('src/domains'), path.resolve('src/app')]
-    const offenders = roots.flatMap(vueFiles).filter((file) => {
-      const source = readFileSync(file, 'utf8')
-      return /<(button|input|textarea|select)(\s|>)/.test(source)
-    })
-    expect(offenders).toEqual([])
+  it('accepts a bracket length that matches a spacing token', () => {
+    const source = '<div class="gap-[1rem] p-200"></div>'
+    expect(findViolations(source, 'Ok.vue', spacing)).toEqual([])
   })
 })

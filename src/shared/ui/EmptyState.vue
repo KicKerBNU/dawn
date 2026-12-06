@@ -6,10 +6,10 @@ defineProps<{
 </script>
 
 <template>
-  <div class="rounded-card border border-dashed border-line bg-paper-raised px-5 py-8 text-center">
-    <h2 class="font-display text-2xl text-ink">{{ title }}</h2>
-    <p class="mx-auto mt-2 max-w-md text-sm text-ink-soft">{{ body }}</p>
-    <div v-if="$slots.default" class="mt-4">
+  <div class="rounded-200 border border-dashed border-grey-50 bg-neutral-0 px-250 py-400 text-center">
+    <h2 class="header-3 text-grey-500">{{ title }}</h2>
+    <p class="body-small mx-auto mt-100 max-w-md text-grey-200">{{ body }}</p>
+    <div v-if="$slots.default" class="mt-200">
       <slot />
     </div>
   </div>

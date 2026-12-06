@@ -2,6 +2,7 @@
   "name": "dawn",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -13,7 +14,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web \"yarn server\" \"vite\"",
     "server": "tsx server/index.ts",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "tsx scripts/check-tokens.ts && vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
